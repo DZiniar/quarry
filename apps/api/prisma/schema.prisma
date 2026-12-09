@@ -1,0 +1,103 @@
+// Prisma 7: connection URLs live in prisma.config.ts, the client uses a driver
+// adapter (see src/prisma/prisma.service.ts).
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SourceKind {
+  FILE
+  URL
+  TEXT
+}
+
+enum IngestionStatus {
+  QUEUED
+  RUNNING
+  DONE
+  FAILED
+}
+
+model Workspace {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sources Source[]
+
+  @@map("workspaces")
+}
+
+model Source {
+  id          String     @id @default(uuid())
+  workspaceId String
+  kind        SourceKind
+  title       String
+  uri         String?
+  content     String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  workspace Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  documents Document[]
+  jobs      IngestionJob[]
+
+  @@index([workspaceId])
+  @@map("sources")
+}
+
+model Document {
+  id          String   @id @default(uuid())
+  sourceId    String
+  path        String
+  language    String?
+  content     String
+  contentHash String
+  createdAt   DateTime @default(now())
+
+  source Source  @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  chunks Chunk[]
+
+  @@unique([sourceId, path])
+  @@index([sourceId])
+  @@map("documents")
+}
+
+model Chunk {
+  id            String   @id @default(uuid())
+  documentId    String
+  position      Int
+  content       String
+  tokenCount    Int
+  qdrantPointId String   @unique
+  createdAt     DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, position])
+  @@index([documentId])
+  @@map("chunks")
+}
+
+model IngestionJob {
+  id        String          @id @default(uuid())
+  sourceId  String
+  status    IngestionStatus @default(QUEUED)
+  error     String?
+  progress  Int             @default(0)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  source Source @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([sourceId, status])
+  @@map("ingestion_jobs")
+}
