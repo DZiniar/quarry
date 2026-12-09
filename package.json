@@ -1,0 +1,33 @@
+{
+  "name": "quarry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Quarry — retrieval-augmented knowledge service for source code: tree-sitter parsing, embeddings, Qdrant search and OpenCode chat.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/engines",
+      "cpu-features",
+      "msgpackr-extract",
+      "prisma",
+      "protobufjs",
+      "ssh2"
+    ]
+  },
+  "scripts": {
+    "dev": "pnpm --filter @quarry/contracts build && pnpm --parallel --filter @quarry/api --filter @quarry/web dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm --filter @quarry/contracts build && pnpm -r typecheck",
+    "test": "pnpm --filter @quarry/contracts build && pnpm -r test",
+    "db:generate": "pnpm --filter @quarry/api db:generate",
+    "db:migrate": "pnpm --filter @quarry/api db:migrate",
+    "db:deploy": "pnpm --filter @quarry/api db:deploy",
+    "infra:up": "docker compose up -d postgres redis qdrant",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f postgres redis qdrant"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+**/dist
+**/.next
+**/src/generated
+.git
+.github
+coverage
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+**/*.tsbuildinfo
