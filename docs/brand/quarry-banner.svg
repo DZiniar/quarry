@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Quarry — retrieval-augmented code intelligence">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0C0E"/>
+      <stop offset="0.55" stop-color="#111215"/>
+      <stop offset="1" stop-color="#191412"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2B27E"/>
+      <stop offset="1" stop-color="#C97848"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.15" r="0.9">
+      <stop offset="0" stop-color="#D98A5F" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#D98A5F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#glow)"/>
+  <g transform="translate(96 76)">
+    <path d="M62 0 124 33v66L62 132 0 99V33Z" fill="none" stroke="#2A2420" stroke-width="3"/>
+    <path d="M62 0 124 33 62 66 0 33Z" fill="#1B1714"/>
+    <path d="M124 33v66L62 132V66Z" fill="#141110"/>
+    <path d="M0 33 62 66v66L0 99Z" fill="#201A16"/>
+    <path d="M62 0 86 13 62 26 38 13Z" fill="url(#copper)"/>
+    <circle cx="62" cy="50" r="5" fill="#0B0C0E"/>
+    <circle cx="62" cy="50" r="2.6" fill="#F2B27E"/>
+    <path d="m88 86 10-6" stroke="#C97848" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="264" y="132" fill="#F4EFEA" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="72" font-weight="650" letter-spacing="-1">Quarry</text>
+  <text x="266" y="178" fill="#A7A29B" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace" font-size="21" letter-spacing="3">RETRIEVAL-AUGMENTED CODE INTELLIGENCE</text>
+  <text x="266" y="216" fill="#7E7A74" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20">Tree-sitter parsing · symbol-aware chunks · embeddings · Qdrant</text>
+  <g transform="translate(96 246)">
+    <rect width="34" height="4" rx="2" fill="url(#copper)"/>
+    <rect x="44" width="34" height="4" rx="2" fill="#3A332D"/>
+    <rect x="88" width="34" height="4" rx="2" fill="#3A332D"/>
+  </g>
+</svg>
