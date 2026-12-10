@@ -252,4 +252,4 @@ docs/
 
 ## License
 
-MIT © 2025 Denys Ziniar. See [`LICENSE`](LICENSE).
+MIT © 2026 Denys Ziniar. See [`LICENSE`](LICENSE).
